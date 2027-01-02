@@ -1,3 +1,5 @@
-<!doctype html><meta charset=utf-8><title>tiny RPG</title>
-<button onclick="walk()">walk</button><button onclick="status()">status</button><pre id=o></pre>
-<script>let hp=20,gold=0;function log(s){o.textContent+=s+"\n"}function status(){log(`HP ${hp} gold ${gold}`)}function walk(){if(Math.random()<.5)log("nothing");else{let d=1+Math.floor(Math.random()*5);hp-=d;gold+=3;log(`monster -${d} HP +3 gold`);if(hp<=0)log("game over")}}log("tiny RPG")</script>
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><title>tiny RPG</title>
+<style>body{font-family:sans-serif;background:#111;color:#eee}button{font-size:20px;margin:4px;padding:10px}</style>
+<h1>tiny RPG</h1><div id=s></div>
+<button onclick="walk()">すすむ</button><button onclick="heal()">やすむ</button><button onclick="save()">じゅもん</button><pre id=o></pre>
+<script>let hp=20,max=20,gold=0,lv=1,exp=0;function show(){s.textContent=`Lv${lv} HP ${hp}/${max} gold ${gold} exp ${exp}`}function log(x){o.textContent=x+"\n"+o.textContent;show()}function walk(){if(Math.random()<.4)log("なにもない");else{let d=1+Math.floor(Math.random()*5);hp-=d;gold+=3;exp+=2;log(`てき！ HP-${d} gold+3`);if(exp>=10){lv++;exp=0;max+=5;hp=max;log("レベルアップ！")}if(hp<=0){log("たおれた");hp=max}}}function heal(){hp=max;log("やすんだ")}function save(){log("じゅもん: Lv"+lv+" HP"+hp+" gold"+gold)}show();log("ぼうけん開始")</script>
