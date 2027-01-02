@@ -1,0 +1,10 @@
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {boardLinks} from "./board-entry.mjs";
+const base="https://moriyatakashi.github.io/a4/",root="https://moriyatakashi.github.io/a3/bbs/";
+let x=boardLinks(base);assert.equal(x.read,root);assert.equal(x.write,root+"#composer");
+x=boardLinks(base+"?thread=002#p435");assert.equal(x.read,root+"?thread=002#p435");assert.equal(x.write,root+"?thread=002#composer");
+for(const hash of ["#latest","#latest10","#all","#composer","#board","#p1","#p1000","#range-901-1000"])assert.equal(boardLinks(base+hash).read,root+hash);
+for(const suffix of ["?thread=000","?thread=1","?thread=002&thread=003","#p1001","#p0","#range-1-999","#https://evil.example/"])assert.equal(boardLinks(base+suffix).ok,false);
+x=boardLinks(base+"?thread=003&export=1&token=do-not-forward#p12");assert.equal(x.read,root+"?thread=003&export=1#p12");assert.equal(x.write,root+"?thread=003#composer");assert.equal(x.exportRequested,true);
+const html=readFileSync(new URL("./index.html",import.meta.url),"utf8");assert.match(html,/id="today"/);assert.match(html,/3つの課題/);assert.doesNotMatch(html,/firebase|runTransaction|location\.(?:assign|replace)|fetch\s*\(/);assert.match(html,/id="open-board"/);assert.match(html,/id="open-compose"/);console.log("PASS: 27 deep-link, retained cards and no-write checks");
