@@ -1,0 +1,3 @@
+<!doctype html><meta charset=utf-8><title>tiny RPG</title>
+<button onclick="walk()">walk</button><button onclick="status()">status</button><pre id=o></pre>
+<script>let hp=20,gold=0;function log(s){o.textContent+=s+"\n"}function status(){log(`HP ${hp} gold ${gold}`)}function walk(){if(Math.random()<.5)log("nothing");else{let d=1+Math.floor(Math.random()*5);hp-=d;gold+=3;log(`monster -${d} HP +3 gold`);if(hp<=0)log("game over")}}log("tiny RPG")</script>
